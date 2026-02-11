@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Precios</title>
+    <link rel="stylesheet" href="productos.css">
+</head>
+<body>
+
+<header class="barra">
+    <h2>Lista de Precios</h2>
+    <button onclick="volverMenu()">🏠 Menú</button>
+</header>
+
+<div class="contenedor">
+    <table id="tablaProductos">
+        <thead>
+            <tr>
+                <th>CODIGO</th>
+                <th>ARTICULO</th>
+                <th>PRECIO</th>
+                <th>ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>IS</td>
+                <td>Immigration Services</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>PIT</td>
+                <td>Personal Income Tax</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>T</td>
+                <td>Translation</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>NS</td>
+                <td>Notary Service</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>QS</td>
+                <td>Quickbook Service</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>B</td>
+                <td>Bookkeping</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>PA</td>
+                <td>Payment Agreement</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>IN</td>
+                <td>ITIN Number</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>By</td>
+                <td>Bankruptcy</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>CR</td>
+                <td>Credit Repair</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>CIT</td>
+                <td>Corporate Income Tax</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>NST</td>
+                <td>NYS Sales Tax</td>
+                <td></td>
+                <td class="acciones"><button class="acciones-btn" onclick="borrarFila(this)">🗑️</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button class="add" onclick="agregarFila()">➕ Agregar Artículo</button>
+</div>
+
+<script src="productos.js"></script>
+</body>
+</html>

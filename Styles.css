@@ -1,0 +1,67 @@
+/* Reset y Fuentes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #e8ecef;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* TÍTULO */
+.titulo {
+    background: #002060;
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 4px solid #ffd700;
+}
+
+/* MENÚ */
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 100px);
+    gap: 60px;
+    padding: 40px 20px;
+}
+
+.item {
+    background: white;
+    width: 180px;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 32, 96, 0.2);
+    border-color: #002060;
+}
+
+.item img {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 15px;
+}
+
+.item p {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #002060;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

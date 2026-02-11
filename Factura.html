@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura - Suarez Tax Group Inc</title>
+    <link rel="stylesheet" href="factura.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- MODAL BUSCAR CLIENTE -->
+    <div id="modalCliente" class="modal no-print">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-users"></i> Buscar Cliente</h3>
+                <span class="close" onclick="cerrarModal()">&times;</span>
+            </div>
+            <input type="text" id="buscarClienteInput" placeholder="🔍 Buscar por nombre, email o teléfono..." onkeyup="filtrarClientes()">
+            <table id="tablaBusqueda">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Dirección</th>
+                        <th>Ciudad</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBusquedaBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL BUSCAR PRODUCTO -->
+    <div id="modalProducto" class="modal no-print">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-box"></i> Buscar Producto</h3>
+                <span class="close" onclick="cerrarModalProducto()">&times;</span>
+            </div>
+            <input type="text" id="buscarProductoInput" placeholder="🔍 Buscar por código o descripción..." onkeyup="filtrarProductos()">
+            <table id="tablaBusquedaProducto">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBusquedaProductoBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="factura">
+
+        <!-- ENCABEZADO -->
+        <div class="header">
+            <div class="logo-columna">
+                <div class="logo-centrado">
+                    <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+                </div>
+                <div class="contacto-izquierdo">
+                    <p><strong>Teléfono:</strong> (347)-235-7070</p>
+                    <p><strong>Email:</strong> vstaxserv689@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="factura-info">
+                <h1>Factura</h1>
+                <div class="factura-datos">
+                    <div class="factura-campo">
+                        <label>Fecha</label>
+                        <input type="date" id="fecha">
+                    </div>
+                    <div class="factura-campo">
+                        <label>Factura #</label>
+                        <input type="text" id="numeroFactura" value="1" readonly>
+                    </div>
+                    <div class="factura-campo">
+                        <label>Válido hasta</label>
+                        <input type="date" id="validoHasta">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLIENTE -->
+        <div class="cliente">
+            <div class="cliente-header">
+                <div class="cliente-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Información del Cliente</h3>
+            </div>
+            <div class="cliente-grid">
+                <div class="cliente-campo">
+                    <label>Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Nombre completo">
+                </div>
+                <div class="cliente-campo">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="cliente-campo">
+                    <label>Teléfono</label>
+                    <input type="text" id="telefono" placeholder="(XXX)-XXX-XXXX">
+                </div>
+                <div class="cliente-campo">
+                    <label>Dirección</label>
+                    <input type="text" id="direccion" placeholder="Calle y número">
+                </div>
+                <div class="cliente-campo">
+                    <label>Ciudad</label>
+                    <input type="text" id="ciudad" placeholder="Ciudad">
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="acciones no-print">
+            <button onclick="volverMenu()" class="btn-menu">🏠 Menú</button>
+            <button onclick="buscarCliente()" class="btn-buscar">👤 Buscar Cliente</button>
+            <button onclick="buscarProducto()" class="btn-buscar">📦 Buscar Producto</button>
+            <button onclick="imprimirFactura()" class="btn-imprimir">🖨️ Imprimir</button>
+            <button onclick="borrarTodo()" class="btn-danger">🗑️ Limpiar</button>
+        </div>
+
+        <!-- TABLA DE PRODUCTOS -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Descripción</th>
+                    <th>Cant.</th>
+                    <th>Precio Unitario</th>
+                    <th>Sub-total</th>
+                    <th>Total</th>
+                    <th class="no-print">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-body">
+                <tr>
+                    <td class="col-codigo"><input type="text" placeholder="Código"></td>
+                    <td class="col-descripcion"><input type="text" class="input-descripcion" placeholder="Descripción del producto"></td>
+                    <td class="col-cantidad"><input type="number" value="1" min="1" onchange="calcular()"></td>
+                    <td class="col-precio"><input type="number" value="0" min="0" step="0.01" onchange="calcular()"></td>
+                    <td class="subtotal">$0.00</td>
+                    <td class="total">$0.00</td>
+                    <td class="no-print"><button onclick="borrarFila(this)" class="btn-delete">🗑️</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="add no-print" onclick="agregarFila()">➕ Agregar Producto</button>
+
+        <!-- TOTALES -->
+        <div class="totales">
+            <p>Subtotal: <span id="subtotal">$0.00</span></p>
+            <p>Impuesto (0%): <span id="impuesto">$0.00</span></p>
+            <h3>TOTAL A PAGAR: <span id="total">$0.00</span></h3>
+        </div>
+
+        <!-- TERMINOS Y CONDICIONES -->
+        <div class="terminos">
+            <h4><i class="fas fa-file-contract"></i> Términos y Condiciones</h4>
+            <textarea placeholder="Ingrese los términos y condiciones de la factura...">El pago de esta factura debe ser realizado dentro de los 30 días naturales a partir de la fecha de emisión. No se aceptan devoluciones después de 15 días de la entrega del servicio.</textarea>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p><i class="fas fa-building"></i> Suarez Tax Group Inc - Servicios Contables Profesionales</p>
+            <p><i class="fas fa-map-marker-alt"></i> ¡Contáctenos para obtener más información sobre nuestros servicios!</p>
+        </div>
+
+    </div>
+
+    <script src="factura.js"></script>
+</body>
+</html>

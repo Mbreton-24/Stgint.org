@@ -1,0 +1,773 @@
+/* Reset y Fuentes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #e8ecef;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.factura {
+    background: white;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Header profesional */
+.header {
+    background: #002060;
+    color: white;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    border-bottom: 4px solid #ffd700;
+}
+
+.logo-columna {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 250px;
+}
+
+.logo-centrado {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.logo-centrado img {
+    max-width: 180px;
+    max-height: 100px;
+}
+
+.contacto-izquierdo {
+    text-align: left;
+}
+
+.contacto-izquierdo p {
+    margin: 3px 0;
+    font-size: 12px;
+    color: #b8c5d6;
+}
+
+.contacto-izquierdo p strong {
+    color: #fff;
+}
+
+.empresa-derecha {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+}
+
+.empresa-derecha h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    color: #fff;
+}
+
+.empresa-derecha p {
+    font-size: 11px;
+    color: #b8c5d6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.factura-info {
+    background: transparent;
+    padding: 0;
+    min-width: 200px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.factura-info h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.factura-datos {
+    display: flex;
+    gap: 25px;
+    justify-content: flex-end;
+}
+
+.factura-campo {
+    text-align: center;
+    min-width: 100px;
+}
+
+.factura-campo label {
+    color: #b8c5d6;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.factura-campo input {
+    width: 120px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 14px;
+    text-align: center;
+}
+
+.factura-campo input:focus {
+    outline: none;
+    border-color: #ffd700;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Sección Cliente */
+.cliente {
+    background: #fff;
+    padding: 20px 30px;
+    border-bottom: 2px solid #002060;
+}
+
+.cliente-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+.cliente-icon {
+    width: 36px;
+    height: 36px;
+    background: #002060;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    color: white;
+    font-size: 16px;
+}
+
+.cliente h3 {
+    font-size: 14px;
+    color: #002060;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.cliente-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.cliente-campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.cliente-campo label {
+    font-size: 10px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.cliente-campo input {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #333;
+    background: #fafafa;
+    transition: border-color 0.2s;
+}
+
+.cliente-campo input:focus {
+    outline: none;
+    border-color: #002060;
+    background: #fff;
+}
+
+/* Botones de acción */
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 15px 30px;
+    background: #f5f6f8;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.acciones button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-menu {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-menu:hover {
+    background: #d0d0d0;
+}
+
+.btn-buscar {
+    background: #002060;
+    color: white;
+}
+
+.btn-buscar:hover {
+    background: #001540;
+}
+
+.btn-imprimir {
+    background: #28a745;
+    color: white;
+}
+
+.btn-imprimir:hover {
+    background: #218838;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+/* Tabla de productos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0;
+}
+
+thead {
+    background: #002060;
+}
+
+thead th {
+    background: transparent;
+    color: white;
+    padding: 12px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+thead th:first-child {
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid #e8e8e8;
+}
+
+tbody tr:hover {
+    background: #f8f9fa;
+}
+
+tbody td {
+    padding: 10px;
+    border: none;
+    text-align: center;
+    font-size: 13px;
+    color: #333;
+}
+
+tbody td:first-child {
+    text-align: left;
+}
+
+tbody input {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    width: 100%;
+    background: #fafafa;
+}
+
+tbody input:focus {
+    outline: none;
+    border-color: #002060;
+    background: #fff;
+}
+
+.col-codigo {
+    width: 12%;
+    min-width: 80px;
+}
+
+.col-descripcion {
+    width: 38%;
+    min-width: 250px;
+}
+
+.input-descripcion {
+    width: 100% !important;
+    min-width: 230px;
+}
+
+.col-cantidad {
+    width: 8%;
+    min-width: 60px;
+}
+
+.col-precio {
+    width: 15%;
+    min-width: 100px;
+}
+
+.subtotal, .total {
+    font-weight: 600;
+    color: #002060;
+    width: 12%;
+    min-width: 90px;
+}
+
+.btn-delete {
+    background: none;
+    color: #dc3545;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.btn-delete:hover {
+    color: #c82333;
+}
+
+.add {
+    margin: 15px 30px;
+    padding: 10px 20px;
+    background: #002060;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.add:hover {
+    background: #001540;
+}
+
+/* Totales */
+.totales {
+    background: #f8f9fa;
+    padding: 20px 30px;
+    text-align: right;
+    border-top: 2px solid #002060;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.totales p {
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+}
+
+.totales p span {
+    color: #002060;
+    font-weight: 600;
+}
+
+.totales h3 {
+    font-size: 24px;
+    color: #002060;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Términos */
+.terminos {
+    padding: 25px 30px;
+    background: #fff;
+    border-top: 3px solid #002060;
+    margin-top: 15px;
+}
+
+.terminos h4 {
+    font-size: 12px;
+    color: #002060;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.terminos textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #555;
+    resize: none;
+    font-family: inherit;
+    background: #fafafa;
+    height: 50px;
+}
+
+/* Footer */
+.footer {
+    background: #002060;
+    color: #b8c5d6;
+    padding: 15px 30px;
+    text-align: center;
+    font-size: 11px;
+}
+
+.footer p {
+    margin: 3px 0;
+}
+
+/* Estilos para impresión - Carta 8.5" x 11" */
+@media print {
+    @page {
+        size: letter;
+        margin: 0.3in;
+    }
+
+    .acciones, .add, .btn-delete, .no-print, .btn-menu, .btn-buscar, .btn-imprimir, .btn-danger {
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    table th:nth-child(7),
+    table td:nth-child(7) {
+        display: none !important;
+        width: 0 !important;
+    }
+
+    .factura {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .header {
+        background: #002060 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 20px 25px;
+    }
+
+    .empresa-derecha h2 {
+        font-size: 22px;
+    }
+
+    .factura-info {
+        padding: 0;
+    }
+
+    .factura-info h1 {
+        font-size: 24px;
+    }
+
+    .logo-centrado img {
+        max-width: 150px;
+        max-height: 80px;
+    }
+
+    .cliente {
+        padding: 15px 25px;
+    }
+
+    .cliente-grid {
+        gap: 10px;
+    }
+
+    .cliente-campo label {
+        font-size: 9px;
+    }
+
+    .cliente-campo input {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .cliente-header {
+        margin-bottom: 10px;
+    }
+
+    .cliente-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .cliente h3 {
+        font-size: 13px;
+    }
+
+    thead th {
+        padding: 10px 8px;
+        font-size: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    tbody td {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    tbody input {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .col-codigo {
+        width: 10%;
+        min-width: 70px;
+    }
+
+    .col-descripcion {
+        width: 40%;
+        min-width: 220px;
+    }
+
+    .input-descripcion {
+        min-width: 200px;
+    }
+
+    .col-cantidad {
+        width: 8%;
+        min-width: 55px;
+    }
+
+    .col-precio {
+        width: 15%;
+        min-width: 90px;
+    }
+
+    .subtotal, .total {
+        width: 12%;
+        min-width: 80px;
+        font-size: 12px;
+    }
+
+    .totales {
+        padding: 15px 25px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .totales p {
+        font-size: 13px;
+    }
+
+    .totales h3 {
+        font-size: 20px;
+    }
+
+    .terminos {
+        padding: 15px 25px;
+    }
+
+    .terminos h4 {
+        font-size: 11px;
+    }
+
+    .terminos textarea {
+        padding: 8px;
+        font-size: 11px;
+        height: 45px;
+    }
+
+    .footer {
+        padding: 12px 25px;
+        font-size: 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    input {
+        border: none !important;
+        background: transparent !important;
+        padding: 4px 0 !important;
+    }
+
+    .cliente-campo input,
+    tbody input {
+        padding: 4px 0;
+    }
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background: #002060;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px 8px 0 0;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.close {
+    color: #b8c5d6;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.close:hover {
+    color: #fff;
+}
+
+#buscarClienteInput,
+#buscarProductoInput {
+    width: calc(100% - 40px);
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin: 15px 20px;
+    transition: border-color 0.2s;
+}
+
+#buscarClienteInput:focus,
+#buscarProductoInput:focus {
+    outline: none;
+    border-color: #002060;
+}
+
+#tablaBusqueda,
+#tablaBusquedaProducto {
+    width: calc(100% - 40px);
+    border-collapse: collapse;
+    margin: 0 20px 20px;
+}
+
+#tablaBusqueda th,
+#tablaBusqueda td,
+#tablaBusquedaProducto th,
+#tablaBusquedaProducto td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+#tablaBusqueda th,
+#tablaBusquedaProducto th {
+    background: #f5f6f8;
+    color: #002060;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+#tablaBusqueda tr:hover,
+#tablaBusquedaProducto tr:hover {
+    background: #f5f6f8;
+    cursor: pointer;
+}
+
+.btn-seleccionar {
+    background: #002060;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.btn-seleccionar:hover {
+    background: #001540;
+}

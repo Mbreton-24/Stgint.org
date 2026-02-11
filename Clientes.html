@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+    <link rel="stylesheet" href="clientes.css">
+</head>
+<body>
+
+<header class="barra">
+    <h2>Listado de Clientes</h2>
+    <button onclick="volverMenu()">🏠 Menú</button>
+</header>
+
+<div class="contenedor">
+    <table id="tablaClientes">
+        <thead>
+            <tr>
+                <th>Id Cliente</th>
+                <th>Nombre de Cliente</th>
+                <th>Dirección</th>
+                <th>Ciudad</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>100</td>
+                <td>Joe Luis Martinez</td>
+                <td>2900 N 26 Th Ave Apt 520</td>
+                <td>Hollywood, FL</td>
+                <td>786-250-2000</td>
+                <td></td>
+                <td><button class="acciones-btn" onclick="this.parentElement.parentElement.remove()">🗑️</button></td>
+            </tr>
+            <tr>
+                <td>101</td>
+                <td>Christofer Miguel Andubar</td>
+                <td>Av. 90, Calle 3, Bloc 1</td>
+                <td>Santo Domingo</td>
+                <td>809-455-2542</td>
+                <td>cjmicuel@gmail.com</td>
+                <td><button class="acciones-btn" onclick="this.parentElement.parentElement.remove()">🗑️</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button class="add" onclick="agregarFila()">➕ Agregar Cliente</button>
+    <button class="delete" onclick="borrarUltimaFila()">🗑️ Borrar Cliente</button>
+</div>
+
+<script src="clientes.js"></script>
+</body>
+</html>
